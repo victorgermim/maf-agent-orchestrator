@@ -1,0 +1,10 @@
+**/.git
+**/.next
+**/node_modules
+**/bin
+**/obj
+**/TestResults
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

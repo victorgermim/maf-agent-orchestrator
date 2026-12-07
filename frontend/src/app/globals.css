@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #111214;
+  color: #f3f4f6;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* React Flow Linear Graphite styling */
+.react-flow__controls {
+  background: #18191d;
+  border: 1px solid #26282e;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.react-flow__controls-button {
+  background: #18191d;
+  border-bottom: 1px solid #26282e;
+  fill: #d1d5db;
+  color: #d1d5db;
+}
+
+.react-flow__controls-button:hover {
+  background: #22242a;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26282e;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #373a42;
+}

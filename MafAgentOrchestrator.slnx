@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="backend/src/MafOrchestrator.Core/MafOrchestrator.Core.csproj" />
+    <Project Path="backend/src/MafOrchestrator.Server/MafOrchestrator.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="backend/tests/MafOrchestrator.Tests/MafOrchestrator.Tests.csproj" />
+  </Folder>
+</Solution>

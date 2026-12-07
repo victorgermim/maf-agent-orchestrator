@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: maf-orchestrator-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-orchestrator}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-orchestrator_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-maf_orchestrator}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - maf_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-orchestrator} -d ${POSTGRES_DB:-maf_orchestrator}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: maf-orchestrator-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-maf_orchestrator};Username=${POSTGRES_USER:-orchestrator};Password=${POSTGRES_PASSWORD:-orchestrator_dev}"
+      Security__EncryptionKey: ${Security__EncryptionKey:-}
+      Security__AllowPrivateNetworkTargets: ${Security__AllowPrivateNetworkTargets:-true}
+      DefaultLlm__Provider: ${DefaultLlm__Provider:-OpenAI}
+      DefaultLlm__BaseUrl: ${DefaultLlm__BaseUrl:-}
+      DefaultLlm__ApiKey: ${DefaultLlm__ApiKey:-}
+      DefaultLlm__Model: ${DefaultLlm__Model:-gpt-4o-mini}
+    ports:
+      - "5080:8080"
+
+  frontend:
+    profiles: ["full"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5080}
+    container_name: maf-orchestrator-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  maf_pgdata:
