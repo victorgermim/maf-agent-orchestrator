@@ -67,7 +67,7 @@ export default function HttpToolsPage() {
         : emptyForm()
     );
     const args: Record<string, string> = {};
-    t?.parameters.forEach((p) => { args[p.name] = p.defaultValue ?? (p.name === "country" ? "Brazil" : ""); });
+    t?.parameters.forEach((p) => { args[p.name] = p.defaultValue ?? (p.name === "country_code" ? "BR" : ""); });
     setTestArgs(args);
     setTestResult(null);
     setSavedMsg(null);
